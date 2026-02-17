@@ -1,0 +1,63 @@
+{
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk",
+        "distribution": "internal"
+      }
+    },
+    "preview2": {
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "preview3": {
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "aab",
+        "distribution": "play",
+        "withoutCredentials": false,
+        "env": {
+          "EXPO_PUBLIC_API_BASE_URL": "https://api.soulmate.app",
+          "EXPO_PUBLIC_ENABLE_ANALYTICS": "true",
+          "EXPO_PUBLIC_ENABLE_CRASH_REPORTING": "true",
+          "EXPO_PUBLIC_ENABLE_AVATAR_GENERATION": "true",
+          "EXPO_PUBLIC_MAX_AVATARS": "20"
+        },
+        "secrets": [
+          "EXPO_PUBLIC_FIREBASE_API_KEY",
+          "EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN",
+          "EXPO_PUBLIC_FIREBASE_PROJECT_ID",
+          "EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET",
+          "EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID",
+          "EXPO_PUBLIC_FIREBASE_APP_ID"
+        ]
+      }
+    },
+    "staging": {
+      "android": {
+        "buildType": "apk",
+        "distribution": "internal",
+        "env": {
+          "EXPO_PUBLIC_API_BASE_URL": "https://staging-api.soulmate.app",
+          "EXPO_PUBLIC_ENABLE_ANALYTICS": "true",
+          "EXPO_PUBLIC_ENABLE_CRASH_REPORTING": "true",
+          "EXPO_PUBLIC_ENABLE_AVATAR_GENERATION": "true",
+          "EXPO_PUBLIC_MAX_AVATARS": "20"
+        }
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "serviceAccount": "api-0000000000-abc123def456@gcp-sa-cloud-build.iam.gserviceaccount.com",
+        "track": "internal"
+      }
+    }
+  }
+}
